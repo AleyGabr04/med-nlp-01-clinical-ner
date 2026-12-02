@@ -31,3 +31,7 @@ paths:
 
 app:
   space_id: AleyGabr04/medtag
+  examples:
+    - Naloxone reverses the antihypertensive effect of clonidine in patients with hypertension.
+    - Lithium carbonate therapy was associated with nephrogenic diabetes insipidus and acute renal failure.
+    - Cisplatin-induced ototoxicity and peripheral neuropathy limited the dose in children with osteosarcoma.

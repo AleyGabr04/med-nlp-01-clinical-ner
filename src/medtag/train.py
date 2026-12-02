@@ -77,6 +77,13 @@ def save_metrics(metrics: dict, path: str | Path) -> None:
     logger.info("Saved metrics to %s", path)
 
 
+def push_model(model_dir: str | Path, hub_model_id: str) -> None:
+    """Upload a saved model and its tokenizer to the Hugging Face Hub."""
+    AutoModelForTokenClassification.from_pretrained(model_dir).push_to_hub(hub_model_id)
+    AutoTokenizer.from_pretrained(model_dir).push_to_hub(hub_model_id)
+    logger.info("Pushed %s to %s", model_dir, hub_model_id)
+
+
 def train(cfg: dict, max_train_samples: int | None = None, push_to_hub: bool = False) -> dict:
     """Train, keep the best epoch by validation F1, evaluate on test, and save everything."""
     data_cfg, model_cfg, train_cfg = cfg["data"], cfg["model"], cfg["train"]
@@ -124,10 +131,7 @@ def train(cfg: dict, max_train_samples: int | None = None, push_to_hub: bool = F
     save_metrics(metrics, cfg["paths"]["metrics_file"])
 
     if push_to_hub:
-        hub_id = model_cfg["hub_model_id"]
-        trainer.model.push_to_hub(hub_id)
-        tokenizer.push_to_hub(hub_id)
-        logger.info("Pushed model and tokenizer to %s", hub_id)
+        push_model(best_dir, model_cfg["hub_model_id"])
 
     return metrics
 
