@@ -34,6 +34,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--epochs", type=float, help="Override train.num_epochs.")
     parser.add_argument("--max-train-samples", type=int, help="Train on the first N examples only.")
     parser.add_argument("--push-to-hub", action="store_true", help="Upload model and tokenizer to model.hub_model_id.")
+    parser.add_argument(
+        "--ignore-mismatched-sizes",
+        action="store_true",
+        help="Replace a checkpoint's existing classifier head of a different size (e.g. tiny test models).",
+    )
     return parser.parse_args()
 
 
@@ -84,7 +89,12 @@ def push_model(model_dir: str | Path, hub_model_id: str) -> None:
     logger.info("Pushed %s to %s", model_dir, hub_model_id)
 
 
-def train(cfg: dict, max_train_samples: int | None = None, push_to_hub: bool = False) -> dict:
+def train(
+    cfg: dict,
+    max_train_samples: int | None = None,
+    push_to_hub: bool = False,
+    ignore_mismatched_sizes: bool = False,
+) -> dict:
     """Train, keep the best epoch by validation F1, evaluate on test, and save everything."""
     data_cfg, model_cfg, train_cfg = cfg["data"], cfg["model"], cfg["train"]
     set_seed(train_cfg["seed"])
@@ -105,7 +115,7 @@ def train(cfg: dict, max_train_samples: int | None = None, push_to_hub: bool = F
         num_labels=len(label_names),
         id2label=id2label,
         label2id=label2id,
-        ignore_mismatched_sizes=True,  # replace any existing classifier head with one sized for our labels
+        ignore_mismatched_sizes=ignore_mismatched_sizes,
     )
 
     trainer = Trainer(
@@ -140,7 +150,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     args = parse_args()
     cfg = apply_overrides(load_config(args.config), args)
-    metrics = train(cfg, args.max_train_samples, args.push_to_hub)
+    metrics = train(cfg, args.max_train_samples, args.push_to_hub, args.ignore_mismatched_sizes)
     logger.info("Test F1: %.4f", metrics["test"]["test_f1"])
 
 
