@@ -87,7 +87,7 @@ python -m medtag.train --push-to-hub                              # also upload 
 
 # CPU smoke test with a tiny random model
 python -m medtag.train --model-checkpoint hf-internal-testing/tiny-random-bert \
-    --max-train-samples 32 --epochs 1 --output-dir outputs/smoke
+    --ignore-mismatched-sizes --max-train-samples 32 --epochs 1 --output-dir outputs/smoke
 ```
 
 Training saves the best model to `outputs/model/best` and validation and test
@@ -161,7 +161,7 @@ tests/                       pytest suite
 
 ## License
 
-- **Code:** no license has been chosen for this repository yet.
+- **Code:** MIT, see [LICENSE](LICENSE).
 - **Base model:** BiomedBERT is released under the MIT license.
 - **Dataset:** BC5CDR was created for the BioCreative V challenge from PubMed
   abstracts. It is distributed for research use, and `tner/bc5cdr` lists its
