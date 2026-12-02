@@ -4,6 +4,5 @@ matplotlib
 pyyaml
 transformers>=5
 torch
-evaluate
 seqeval
 accelerate
