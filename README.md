@@ -52,14 +52,18 @@ token-classification head sits on top.
 
 ## Results
 
-Test split, entity-level. *Placeholder: fill in after the Colab training run
-(`outputs/metrics.json`).*
+Test split, entity-level (from `outputs/metrics.json`, best of 5 epochs).
 
-| entity type | precision | recall | F1 |
-|-------------|----------:|-------:|---:|
-| Chemical    |         – |      – |  – |
-| Disease     |         – |      – |  – |
-| **overall** |         – |      – |  – |
+| entity type | precision | recall |    F1 |
+|-------------|----------:|-------:|------:|
+| Chemical    |     92.72 |  94.78 | 93.74 |
+| Disease     |     82.84 |  88.58 | 85.61 |
+| **overall** | **88.15** | **91.99** | **90.03** |
+
+These match the published PubMedBERT results on BC5CDR (93.33 F1 for chemicals
+and 85.62 for diseases, [Gu et al., 2021](https://arxiv.org/abs/2007.15779)).
+That paper trains a separate model for each entity type, while MedTag tags both
+types with one model.
 
 ## Setup
 
