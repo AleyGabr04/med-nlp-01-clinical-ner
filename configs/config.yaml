@@ -9,6 +9,25 @@ data:
 
 model:
   checkpoint: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext
+  # Subword lengths with this tokenizer: p99 <= 91, max 184 (train) / 278 (validation)
+  # / 150 (test). 256 truncates a single validation sentence and keeps batches small.
+  max_length: 256
+  hub_model_id: AleyGabr04/medtag-pubmedbert-bc5cdr
 
 train:
   seed: 42
+  output_dir: outputs/model
+  learning_rate: 5.0e-5
+  num_epochs: 5
+  batch_size: 16
+  eval_batch_size: 32
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+
+paths:
+  metrics_file: outputs/metrics.json
+  errors_file: outputs/errors.csv
+  num_errors: 20
+
+app:
+  space_id: AleyGabr04/medtag

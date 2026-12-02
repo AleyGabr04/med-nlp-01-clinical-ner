@@ -2,3 +2,8 @@ datasets
 pandas
 matplotlib
 pyyaml
+transformers
+torch
+evaluate
+seqeval
+accelerate

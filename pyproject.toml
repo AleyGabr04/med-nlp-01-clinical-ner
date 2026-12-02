@@ -12,6 +12,7 @@ dynamic = ["dependencies"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+app = ["gradio"]
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }
