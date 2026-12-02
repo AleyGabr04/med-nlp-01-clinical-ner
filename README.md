@@ -115,6 +115,8 @@ tag(tagger, "Lithium carbonate caused nephrogenic diabetes insipidus.")
 
 ## Demo
 
+![MedTag demo](docs/demo.gif)
+
 ```bash
 pip install -e ".[app]"
 python app/app.py                              # uses model.hub_model_id from the config
